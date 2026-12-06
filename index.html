@@ -1,0 +1,3319 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TEKİN Nakliyat</title>
+
+<style>
+
+/* =========================
+   GENEL
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f7fa;
+    color: #172033;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    width: 100%;
+    background: #fff;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,.08);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #fb2e06;
+}
+
+.logo span {
+    color: #021439;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #272b58;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: #fd3c01;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    padding: 80px 7%;
+
+    background:
+        linear-gradient(
+            rgba(20,35,65,.86),
+            rgba(20,35,65,.86)
+        ),
+        url("https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=1600&q=80");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 700px;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 55px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    color: #ff7200;
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    color: #e6eaf0;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+/* =========================
+   BUTON
+========================= */
+
+.btn {
+    display: inline-block;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #ff6800;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #e65d00;
+}
+
+.btn-light {
+    background: white;
+    color: #172033;
+}
+
+
+/* =========================
+   TEKLİF ALANI
+========================= */
+
+.quote-section {
+    padding: 0 7%;
+    margin-top: -60px;
+    position: relative;
+    z-index: 10;
+}
+
+.quote-box {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.13);
+}
+
+.quote-box h2 {
+    text-align: center;
+    margin-bottom: 28px;
+    font-size: 29px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.input-group {
+    width: 100%;
+}
+
+.input-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.input-group select,
+.input-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d6dbe2;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+    outline: none;
+}
+
+.input-group select:focus,
+.input-group input:focus {
+    border-color: #ff6800;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================
+   KAT BİLGİSİ
+========================= */
+
+.kat-container {
+    width: 100%;
+    position: relative;
+}
+
+.kat-ana {
+    width: 100%;
+    min-height: 52px;
+
+    border: 1px solid #d6dbe2;
+    border-radius: 8px;
+
+    background: white;
+
+    padding: 14px 15px;
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 15px;
+    text-align: left;
+}
+
+.kat-ana:hover {
+    border-color: #007bff;
+}
+
+.kat-menu {
+    display: none;
+
+    width: 100%;
+
+    margin-top: 8px;
+    padding: 18px;
+
+    background: white;
+
+    border: 1px solid #ddd;
+    border-radius: 10px;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,.12);
+
+    position: relative;
+    z-index: 50;
+}
+
+.kat-menu.acik {
+    display: block;
+}
+
+.bina-baslik {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.bina {
+    font-size: 25px;
+}
+
+.floor-options {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.floor-btn {
+    padding: 12px 5px;
+
+    border: 2px solid #ddd;
+
+    background: white;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: .2s;
+}
+
+.floor-btn:hover {
+    border-color: #007bff;
+    transform: translateY(-2px);
+}
+
+.floor-btn.selected {
+    background: #007bff !important;
+    color: white !important;
+    border-color: #007bff !important;
+}
+
+
+/* =========================
+   EK HİZMET
+========================= */
+
+.extra-box {
+    width: 100%;
+    position: relative;
+}
+
+.extra-title {
+    width: 100%;
+
+    min-height: 52px;
+
+    padding: 14px;
+
+    border: 1px solid #d6dbe2;
+    border-radius: 8px;
+
+    background: white;
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.extra-options {
+    display: none;
+
+    margin-top: 8px;
+
+    background: white;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    padding: 10px;
+
+    gap: 7px;
+}
+
+.extra-options.open {
+    display: flex;
+    flex-direction: column;
+}
+
+.extra-options label {
+    display: flex;
+    align-items: center;
+
+    padding: 12px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    background: white;
+}
+
+.extra-options label:hover {
+    border-color: #007bff;
+}
+
+.extra-options input {
+    width: 18px;
+    height: 18px;
+    margin-right: 9px;
+}
+
+
+/* =========================
+   SONUÇ
+========================= */
+
+.quote-result {
+    display: none;
+
+    margin-top: 20px;
+
+    padding: 20px;
+
+    background: #fff4eb;
+
+    border-left: 5px solid #ff6800;
+
+    border-radius: 8px;
+}
+
+.quote-result strong {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 28px;
+    color: #ff6800;
+}
+
+.whatsapp-quote {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 18px;
+
+    padding: 15px;
+
+    background: #25D366;
+
+    color: white;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    font-weight: bold;
+}
+
+.whatsapp-quote:hover {
+    background: #1ebe5d;
+}
+
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+    padding: 85px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.section-title h3 {
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #667085;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   HİZMETLER
+========================= */
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.07);
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+}
+
+.service-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: #667085;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   NASIL ÇALIŞIR
+========================= */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.step {
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 18px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background: #ff6800;
+    color: white;
+
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.step h3 {
+    margin-bottom: 10px;
+}
+
+.step p {
+    color: #667085;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   NEDEN BİZ
+========================= */
+
+.why {
+    background: #172033;
+    color: white;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.why-text h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.why-text p {
+    color: #cbd2dc;
+    line-height: 1.8;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.feature {
+    padding: 22px;
+    background: rgba(255,255,255,.08);
+    border-radius: 12px;
+}
+
+.feature strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #ff8a38;
+}
+
+.feature span {
+    color: #d6dbe3;
+}
+
+
+/* =========================
+   YORUMLAR
+========================= */
+
+.testimonials {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.testimonial {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: 0 7px 22px rgba(0,0,0,.07);
+}
+
+.stars {
+    color: #ff9900;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.testimonial p {
+    color: #667085;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+
+/* =========================
+   İLETİŞİM
+========================= */
+
+.contact {
+    background: #fff0e5;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.contact-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.contact-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff0e5;
+
+    border-radius: 10px;
+
+    font-size: 23px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #101725;
+    color: white;
+    padding: 45px 7%;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+}
+
+footer h3 {
+    color: #ff6800;
+    margin-bottom: 15px;
+}
+
+footer p,
+footer li {
+    color: #aeb6c3;
+    line-height: 1.7;
+}
+
+footer ul {
+    list-style: none;
+}
+
+footer li {
+    margin-bottom: 8px;
+}
+
+footer a {
+    color: #cbd2dc;
+    text-decoration: none;
+}
+
+.copyright {
+    border-top: 1px solid #2d3543;
+    margin-top: 35px;
+    padding-top: 20px;
+    text-align: center;
+    color: #8993a3;
+}
+
+
+/* =========================
+   SABİT WHATSAPP
+========================= */
+
+.whatsapp-button {
+    position: fixed;
+
+    top: 100px;
+    right: 30px;
+
+    z-index: 9999;
+
+    padding: 12px 20px;
+
+    background: #25D366;
+    color: white;
+
+    border-radius: 50px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+    font-size: 12px;
+
+    box-shadow: 0 5px 20px rgba(37,211,102,.4);
+
+    transition: .3s;
+}
+
+.whatsapp-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(37,211,102,.7);
+}
+
+
+/* =========================
+   PREMIUM AÇILIŞ
+========================= */
+
+#premium-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #141414,
+            #050505
+        );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    animation: premiumExit 1.2s ease 4s forwards;
+}
+
+.premium-content {
+    width: 330px;
+    text-align: center;
+}
+
+.truck-icon img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+
+    animation: truckMove 2s ease-in-out infinite;
+}
+
+.premium-logo {
+    color: rgb(241,68,6);
+    font-size: 50px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    margin-top: 10px;
+}
+
+.premium-logo span {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 10px;
+}
+
+.premium-slogan {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.premium-loading {
+    height: 3px;
+    background: #222;
+    margin-top: 35px;
+    overflow: hidden;
+}
+
+.premium-loading-bar {
+    width: 0;
+    height: 100%;
+    background: #3fd5ec;
+    animation: loadingBar 3.2s ease forwards;
+}
+
+.premium-status {
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 12px;
+}
+
+@keyframes truckMove {
+    0%,100% {
+        transform: translateX(-10px);
+    }
+
+    50% {
+        transform: translateX(10px);
+    }
+}
+
+@keyframes loadingBar {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes premiumExit {
+    from {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+
+/* =========================
+   MOBİL
+========================= */
+
+@media(max-width:900px) {
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+
+        left: 0;
+        top: 70px;
+
+        width: 100%;
+
+        background: white;
+
+        flex-direction: column;
+
+        padding: 25px;
+
+        gap: 20px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .services,
+    .testimonials {
+        grid-template-columns: 1fr;
+    }
+
+    .steps {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .why-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media(max-width:600px) {
+
+    .hero {
+        padding: 55px 5%;
+        min-height: 560px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .quote-section {
+        padding: 0 5%;
+    }
+
+    .quote-box {
+        padding: 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .section {
+        padding: 65px 5%;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .floor-options {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .whatsapp-button {
+        right: 15px;
+        top: 90px;
+    }
+
+    .premium-logo {
+        font-size: 36px;
+    }
+}
+
+.whatsapp-quote-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.whatsapp-quote-btn:hover {
+    transform: scale(1.05);
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     PREMIUM GİRİŞ
+===================================================== -->
+
+<div id="premium-loader">
+
+    <div class="premium-content">
+
+        <div class="truck-icon">
+
+            <img
+                src="https://alanyatekinnakliyat.com.tr/wp-content/uploads/2025/10/icon.png"
+                alt="TEKİN Nakliyat"
+            >
+
+        </div>
+
+        <div class="premium-logo">
+
+            TEKİN
+
+            <span>NAKLİYAT</span>
+
+        </div>
+
+        <div class="premium-slogan">
+
+            Güvenle Taşınır, Huzurla Yerleşirsiniz.
+
+        </div>
+
+        <div class="premium-loading">
+
+            <div class="premium-loading-bar"></div>
+
+        </div>
+
+        <div class="premium-status">
+
+            HAZIRLANIYOR...
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        TEKİN<span>Nakliyat</span> 
+
+    </div>
+
+    <div
+        class="menu-btn"
+        onclick="menuAc()"
+    >
+        ☰
+    </div>
+
+    <ul
+        class="nav-links"
+        id="navLinks"
+    >
+
+        <li>
+            <a href="#anasayfa">Ana Sayfa</a>
+        </li>
+
+        <li>
+            <a href="#hizmetler">Hizmetler</a>
+        </li>
+
+        <li>
+            <a href="#nasil">Nasıl Çalışır?</a>
+        </li>
+
+        <li>
+            <a href="#yorumlar">Yorumlar</a>
+        </li>
+
+        <li>
+            <a href="#iletisim">İletişim</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section
+    class="hero"
+    id="anasayfa"
+>
+
+    <div class="hero-content">
+
+        <h1>
+
+            Yeni evinize
+            <span>güvenle</span>
+            taşının.
+
+        </h1>
+
+        <p>
+
+            Evden eve, ofis, şehirlerarası ve parça eşya taşımacılığında 20 yıllık tecrübemizle eşyalarınızı hasarsız ve zamanında yeni adresinize ulaştırıyoruz. Hızlı fiyat teklifi alın, gerisini bize bırakın
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a
+                href="#teklif"
+                class="btn btn-primary"
+            >
+                Hemen Teklif Al
+            </a>
+
+            <a
+                href="#hizmetler"
+                class="btn btn-light"
+            >
+                Hizmetlerimizi Gör
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     TEKLİF FORMU
+===================================================== -->
+
+<section
+    class="quote-section"
+    id="teklif"
+>
+
+<div class="quote-box">
+
+<h2>
+    Ücretsiz Nakliyat Teklifi Al
+</h2>
+
+
+<form id="quoteForm">
+
+<div class="form-grid">
+
+
+<!-- ALINACAK İL -->
+
+<div class="input-group">
+
+<label>
+    Alınacak İl
+</label>
+
+<select
+    id="fromCity"
+    required
+>
+
+<option value="">
+    İl seçiniz
+</option>
+
+<option>Batman</option>
+<option>Diyarbakır</option>
+<option>Şanlıurfa</option>
+<option>Gaziantep</option>
+<option>Malatya</option>
+<option>Adana</option>
+<option>Ankara</option>
+<option>Antalya</option>
+<option>İstanbul</option>
+<option>İzmir</option>
+
+</select>
+
+</div>
+
+
+<!-- TAŞINACAK İL -->
+
+<div class="input-group">
+
+<label>
+    Taşınacak İl
+</label>
+
+<select
+    id="toCity"
+    required
+>
+
+<option value="">
+    İl seçiniz
+</option>
+
+<option>Batman</option>
+<option>Diyarbakır</option>
+<option>Şanlıurfa</option>
+<option>Gaziantep</option>
+<option>Malatya</option>
+<option>Adana</option>
+<option>Ankara</option>
+<option>Antalya</option>
+<option>İstanbul</option>
+<option>İzmir</option>
+
+</select>
+
+</div>
+
+
+<!-- EV TİPİ -->
+
+<div class="input-group">
+
+<label>
+    Ev Tipi
+</label>
+
+<select
+    id="houseType"
+    required
+>
+
+<option value="">
+    Seçiniz
+</option>
+
+<option value="0.1">
+    1+0
+</option>
+
+<option value="0.5">
+    1+1
+</option>
+
+<option value="3.5">
+    2+1
+</option>
+
+<option value="6.5">
+    3+1
+</option>
+
+<option value="8.5">
+    4+1
+</option>
+
+<option value="9.7">
+    Villa
+</option>
+
+</select>
+
+</div>
+
+
+<!-- TARİH -->
+
+<div class="input-group">
+
+<label>
+    Taşınma Tarihi
+</label>
+
+<input
+    type="date"
+    id="moveDate"
+    required
+>
+
+</div>
+
+
+<!-- =================================================
+     KAT BİLGİSİ
+================================================= -->
+
+<div class="input-group full">
+
+<label>
+    Kat Bilgisi
+</label>
+
+<div class="kat-container">
+
+
+<!-- KAT AÇMA BUTONU -->
+
+<button
+    type="button"
+    class="kat-ana"
+    onclick="katMenuAc()"
+>
+
+<span id="seciliKat">
+    Alınan ve taşınan katı seçiniz
+</span>
+
+<span>
+    ▾
+</span>
+
+</button>
+
+
+<!-- KAT MENÜSÜ -->
+
+<div
+    id="katMenu"
+    class="kat-menu"
+>
+
+
+<!-- ALINAN EV -->
+
+<div class="bina-baslik">
+
+<span class="bina">
+    🏢
+</span>
+
+<strong>
+    Alınan Ev
+</strong>
+
+</div>
+
+
+<div
+    class="floor-options"
+    id="fromFloorOptions"
+>
+
+<button type="button" class="floor-btn" data-floor="1">
+    1. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="2">
+    2. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="3">
+    3. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="4">
+    4. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="5">
+    5. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="6">
+    6. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="7">
+    7. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="8">
+    8. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="9">
+    9. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="10">
+    10. Kat
+</button>
+
+</div>
+
+
+<!-- TAŞINAN EV -->
+
+<div
+    class="bina-baslik"
+    style="margin-top:20px;"
+>
+
+<span class="bina">
+    🏢
+</span>
+
+<strong>
+    Taşınan Ev
+</strong>
+
+</div>
+
+
+<div
+    class="floor-options"
+    id="toFloorOptions"
+>
+
+<button type="button" class="floor-btn" data-floor="1">
+    1. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="2">
+    2. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="3">
+    3. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="4">
+    4. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="5">
+    5. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="6">
+    6. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="7">
+    7. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="8">
+    8. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="9">
+    9. Kat
+</button>
+
+<button type="button" class="floor-btn" data-floor="10">
+    10. Kat
+</button>
+
+</div>
+
+</div>
+
+
+<!-- GİZLİ KATLAR -->
+
+<input
+    type="hidden"
+    id="fromFloor"
+    value=""
+>
+
+<input
+    type="hidden"
+    id="toFloor"
+    value=""
+>
+
+</div>
+
+</div>
+
+
+<!-- ASANSÖR -->
+
+<div class="input-group">
+
+<label>
+    Asansörlü Taşıma
+</label>
+
+<select id="elevator">
+
+<option value="">
+    Seçiniz
+</option>
+
+<option value="0.95">
+    Var
+</option>
+
+<option value="1">
+    Yok
+</option>
+
+</select>
+
+</div>
+
+
+<!-- =================================================
+     EK HİZMET
+================================================= -->
+
+<div class="input-group full">
+
+<label>
+    Ek Hizmet
+</label>
+
+<div class="extra-box">
+
+
+<div
+    class="extra-title"
+    onclick="extraMenuAc()"
+>
+
+<span id="extraTitleText">
+    Sadece taşıma
+</span>
+
+<span>
+    ▾
+</span>
+
+</div>
+
+
+<div
+    class="extra-options"
+    id="extraOptions"
+>
+
+
+<label>
+
+<input
+    type="checkbox"
+    value="0"
+    checked
+>
+
+<span>
+    Sadece taşıma
+</span>
+
+</label>
+
+
+<label>
+
+<input
+    type="checkbox"
+    value="1500"
+>
+
+<span>
+    Paketleme + taşıma
+</span>
+
+</label>
+
+
+<label>
+
+<input
+    type="checkbox"
+    value="2500"
+>
+
+<span>
+    Mobilya sökme/takma
+</span>
+
+</label>
+
+
+<label>
+
+<input
+    type="checkbox"
+    value="4000"
+>
+
+<span>
+    Komple paketleme + kurulum
+</span>
+
+</label>
+
+
+</div>
+
+</div>
+
+
+<input
+    type="hidden"
+    id="extra"
+    value="0"
+>
+
+</div>
+
+
+<!-- HESAPLA -->
+
+<div class="input-group full">
+
+<button
+    type="submit"
+    class="btn btn-primary"
+    style="width:100%;"
+>
+
+Tahmini Fiyatı Hesapla
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+<a
+    id="whatsappQuote"
+    href="#"
+    class="whatsapp-quote-btn"
+>
+    📲 WhatsApp'tan Teklif Al
+</a>
+
+
+<!-- =================================================
+     FİYAT SONUCU
+================================================= -->
+
+<div
+    class="quote-result"
+    id="quoteResult"
+>
+
+Tahmini nakliyat ücretiniz:
+
+<br>
+
+<strong id="price">
+    0 TL
+</strong>
+
+<br><br>
+
+<small>
+    Bu fiyat yaklaşık tahmindir.
+</small>
+
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     HİZMETLER
+===================================================== -->
+
+<section
+    class="section"
+    id="hizmetler"
+>
+
+<div class="section-title">
+
+<h2>
+    Hizmetlerimiz
+</h2>
+
+<h3>
+    Her Türlü Taşıma İhtiyacına Çözüm
+</h3>
+
+<p>
+    Eviniz, ofisiniz ya da deponuz fark etmez.
+</p>
+
+</div>
+
+
+<div class="services">
+
+
+<div class="service-card">
+
+<img
+src="https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=800&q=80"
+alt="Evden Eve Nakliyat"
+>
+
+<h3>
+    Evden Eve Nakliyat
+</h3>
+
+<p>
+    Eşyalarınızı güvenli şekilde yeni adresinize taşıyoruz.
+</p>
+
+</div>
+
+
+<div class="service-card">
+
+<img
+src="https://images.pexels.com/photos/4246120/pexels-photo-4246120.jpeg?auto=compress&cs=tinysrgb&w=800"
+alt="Paketleme"
+>
+
+<h3>
+    Paketleme
+</h3>
+
+<p>
+    Eşyalarınızı özel ambalajlarla güvenli şekilde paketliyoruz.
+</p>
+
+</div>
+
+
+<div class="service-card">
+
+<img
+src="https://ankaraasansorkiralama.net.tr/StaticFiles/Nakliye/ankara-kiralik-asansor-9-20250309042342.jpg"
+alt="Asansörlü Nakliyat"
+>
+
+<h3>
+    Asansörlü Taşıma
+</h3>
+
+<p>
+    Yüksek katlarda eşyalarınızı güvenle taşıyoruz.
+</p>
+
+</div>
+
+
+<div class="service-card">
+
+<img
+src="https://images.pexels.com/photos/7464687/pexels-photo-7464687.jpeg?auto=compress&cs=tinysrgb&w=800"
+alt="Ofis Taşımacılığı"
+>
+
+<h3>
+    Ofis Taşımacılığı
+</h3>
+
+<p>
+    Ofis ve iş yerinizi yeni adresinize taşıyoruz.
+</p>
+
+</div>
+
+
+<div class="service-card">
+
+<img
+src="https://images.pexels.com/photos/2199293/pexels-photo-2199293.jpeg?auto=compress&cs=tinysrgb&w=800"
+alt="Şehirlerarası Nakliyat"
+>
+
+<h3>
+    Şehirler Arası Nakliyat
+</h3>
+
+<p>
+    Türkiye'nin birçok noktasına güvenli taşıma yapıyoruz.
+</p>
+
+</div>
+
+
+<div class="service-card">
+
+<img
+src="https://bigfoto.name/photo/uploads/posts/2023-03/1679122108_bigfoto-name-p-sborshchik-vstroennoi-mebeli-58.jpg"
+alt="Mobilya Montaj"
+>
+
+<h3>
+    Montaj & Demontaj
+</h3>
+
+<p>
+    Mobilyalarınızı söküyor, taşıyor ve tekrar kuruyoruz.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     NASIL ÇALIŞIR
+===================================================== -->
+
+<section
+    class="section"
+    id="nasil"
+>
+
+<div class="section-title">
+
+<h2>
+    Nasıl Çalışır?
+</h2>
+
+<p>
+    Taşınmak artık birkaç adımdan ibaret.
+</p>
+
+</div>
+
+
+<div class="steps">
+
+
+<div class="step">
+
+<div class="step-number">
+1
+</div>
+
+<h3>
+    Bilgilerini Gir
+</h3>
+
+<p>
+    Nereden nereye taşınacağınızı belirtin.
+</p>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+2
+</div>
+
+<h3>
+    Teklifini Al
+</h3>
+
+<p>
+    Yaklaşık fiyatınızı öğrenin.
+</p>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+3
+</div>
+
+<h3>
+    Ekibi Seç
+</h3>
+
+<p>
+    Size uygun hizmeti seçin.
+</p>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+4
+</div>
+
+<h3>
+    Güvenle Taşın
+</h3>
+
+<p>
+    Profesyonel ekibimiz taşısın.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     NEDEN BİZ
+===================================================== -->
+
+<section class="section why">
+
+<div class="why-grid">
+
+
+<div class="why-text">
+
+<h2>
+    Neden TEKİN Nakliyat?
+</h2>
+
+<p>
+
+Taşınma sürecinin stresli olduğunu biliyoruz.
+Bu nedenle süreci mümkün olduğunca kolay ve
+şeffaf hale getiriyoruz.
+
+</p>
+
+</div>
+
+
+<div class="features">
+
+
+<div class="feature">
+
+<strong>
+    ✓ Profesyonel Ekip
+</strong>
+
+<span>
+    Deneyimli taşıma personeli.
+</span>
+
+</div>
+
+
+<div class="feature">
+
+<strong>
+    ✓ Güvenli Taşıma
+</strong>
+
+<span>
+    Eşyalarınız özenle korunur.
+</span>
+
+</div>
+
+
+<div class="feature">
+
+<strong>
+    ✓ Şeffaf Fiyat
+</strong>
+
+<span>
+    Sürpriz ücretlerle karşılaşmayın.
+</span>
+
+</div>
+
+
+<div class="feature">
+
+<strong>
+    ✓ Zamanında Hizmet
+</strong>
+
+<span>
+    Belirlenen tarihte yanınızdayız.
+</span>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     YORUMLAR
+===================================================== -->
+
+<section
+    class="section"
+    id="yorumlar"
+>
+
+<div class="section-title">
+
+<h2>
+    Müşteri Yorumları
+</h2>
+
+<p>
+    Müşterilerimizin deneyimleri bizim için en değerli referanstır.
+</p>
+
+</div>
+
+
+<div class="testimonials">
+
+
+<div class="testimonial">
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+"Üç katlı evimizin tüm eşyasını tek günde taşıdılar.
+Eşyalarımız zarar görmedi".
+</p>
+
+<h4>
+Ahmet K.
+</h4>
+
+</div>
+
+
+<div class="testimonial">
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+"Şirket ofisimizi hafta sonu taşıdılar.
+Planlama ve profesyonellik harikaydı".
+</p>
+
+<h4>
+Mehmet T.
+</h4>
+
+</div>
+
+
+<div class="testimonial">
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+"Şehirlerarası taşınmamda fiyat şeffaflığı çok iyiydi".
+</p>
+
+<h4>
+Elif A.
+</h4>
+
+</div>
+<div class="testimonial">
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+"Bir koltuk takımını başka şehre taşıttım, fiyat çok makuldü. Ürün kusursuz durumda geldi. Teşekkürler".
+</p>
+
+<h4>
+Onur C.
+</h4>
+
+</div>
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     İLETİŞİM
+===================================================== -->
+
+<section
+    class="section contact"
+    id="iletisim"
+>
+
+<div class="section-title">
+
+<h2>
+    İletişime Geçin
+</h2>
+
+<p>
+    Taşınma planınızı birlikte oluşturalım.
+</p>
+
+</div>
+
+
+<div class="contact-grid">
+
+
+<div class="contact-card">
+
+
+<div class="contact-item">
+
+<div class="contact-icon">
+📞
+</div>
+
+<div>
+
+<h4>
+Telefon
+</h4>
+
+<p>
+0542 472 14 06
+</p>
+
+</div>
+
+</div>
+
+
+<div class="contact-item">
+
+<div class="contact-icon">
+📧
+</div>
+
+<div>
+
+<h4>
+E-posta
+</h4>
+
+<p>
+TekinNakliyat@gmail.com
+</p>
+
+</div>
+
+</div>
+
+
+<div class="contact-item">
+
+<div class="contact-icon">
+📍
+</div>
+
+<div>
+
+<h4>
+Hizmet Bölgesi
+</h4>
+
+<p>
+Türkiye geneli
+</p>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="contact-card">
+
+<h3>
+Hızlı Teklif
+</h3>
+
+<br>
+
+<p style="color:#667085;line-height:1.7;">
+
+Taşınma bilgilerinizi gönderin,
+size en kısa sürede dönüş yapalım.
+
+</p>
+
+<br>
+
+<a
+href="#teklif"
+class="btn btn-primary"
+>
+Ücretsiz Teklif Al
+</a>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+<div class="footer-grid">
+
+
+<div>
+
+<h3>
+TEKİN Nakliyat
+</h3>
+
+<p>
+Güvenli, hızlı ve profesyonel nakliyat hizmeti.
+</p>
+
+</div>
+
+
+<div>
+
+<h3>
+Hızlı Menü
+</h3>
+
+<ul>
+
+<li>
+<a href="#anasayfa">
+Ana Sayfa
+</a>
+</li>
+
+<li>
+<a href="#hizmetler">
+Hizmetler
+</a>
+</li>
+
+<li>
+<a href="#nasil">
+Nasıl Çalışır?
+</a>
+</li>
+
+<li>
+<a href="#iletisim">
+İletişim
+</a>
+</li>
+
+</ul>
+
+</div>
+
+
+<div>
+
+<h3>
+Hizmetler
+</h3>
+
+<ul>
+
+<li>
+Evden Eve Nakliyat
+</li>
+
+<li>
+Ofis Taşımacılığı
+</li>
+
+<li>
+Asansörlü Taşıma
+</li>
+
+<li>
+Şehirler Arası Nakliyat
+</li>
+
+</ul>
+
+</div>
+
+
+</div>
+
+
+<div class="copyright">
+
+© 2026 TEKİN Nakliyat - Tüm hakları saklıdır.
+
+</div>
+
+</footer>
+
+
+<!-- =====================================================
+     SABİT WHATSAPP
+===================================================== -->
+
+<a
+href="https://wa.me/905424721406?text=Merhaba%2C%20nakliyat%20hakkında%20bilgi%20almak%20istiyorum."
+class="whatsapp-button"
+target="_blank"
+>
+
+💬 WhatsApp'tan Bilgi Al
+
+</a>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   MOBİL MENÜ
+===================================================== */
+
+function menuAc() {
+
+    const menu =
+        document.getElementById("navLinks");
+
+    menu.classList.toggle("active");
+
+}
+
+
+/* =====================================================
+   KAT MENÜSÜ
+===================================================== */
+
+function katMenuAc() {
+
+    const menu =
+        document.getElementById("katMenu");
+
+    menu.classList.toggle("acik");
+
+}
+
+
+/* =====================================================
+   EK HİZMET MENÜSÜ
+===================================================== */
+
+function extraMenuAc() {
+
+    const menu =
+        document.getElementById("extraOptions");
+
+    menu.classList.toggle("open");
+
+}
+
+
+/* =====================================================
+   KAT YAZISINI GÜNCELLE
+===================================================== */
+
+function katYazisiniGuncelle() {
+
+    const fromFloor =
+        document.getElementById("fromFloor").value;
+
+    const toFloor =
+        document.getElementById("toFloor").value;
+
+    let text = "";
+
+
+    if (fromFloor) {
+
+        text =
+            "Alınan Ev: " +
+            fromFloor +
+            ". Kat";
+
+    }
+
+
+    if (toFloor) {
+
+        if (text) {
+            text += " | ";
+        }
+
+        text +=
+            "Taşınan Ev: " +
+            toFloor +
+            ". Kat";
+
+    }
+
+
+    if (!text) {
+
+        text =
+            "Alınan ve taşınan katı seçiniz";
+
+    }
+
+
+    document
+        .getElementById("seciliKat")
+        .textContent = text;
+
+}
+
+
+/* =====================================================
+   EK HİZMET HESAPLA
+===================================================== */
+
+function ekHizmetGuncelle() {
+
+    const boxes =
+        document.querySelectorAll(
+            "#extraOptions input[type='checkbox']"
+        );
+
+
+    const onlyMove =
+        boxes[0];
+
+    const otherBoxes =
+        Array.from(boxes).slice(1);
+
+
+    const otherSelected =
+        otherBoxes.some(function(box) {
+
+            return box.checked;
+
+        });
+
+
+    /* Diğer hizmetlerden biri seçildiyse
+       sadece taşıma kapanır */
+
+    if (otherSelected) {
+
+        onlyMove.checked = false;
+
+    }
+
+
+    /* Hiçbir hizmet seçilmediyse
+       sadece taşıma otomatik seçilir */
+
+    let selected =
+        document.querySelectorAll(
+            "#extraOptions input[type='checkbox']:checked"
+        );
+
+
+    if (selected.length === 0) {
+
+        onlyMove.checked = true;
+
+    }
+
+
+    /* Toplam */
+
+    let total = 0;
+
+    let names = [];
+
+
+    selected =
+        document.querySelectorAll(
+            "#extraOptions input[type='checkbox']:checked"
+        );
+
+
+    selected.forEach(function(box) {
+
+        total +=
+            Number(box.value) || 0;
+
+        names.push(
+            box.nextElementSibling.textContent.trim()
+        );
+
+    });
+
+
+    /* Gizli input */
+
+    document
+        .getElementById("extra")
+        .value = total;
+
+
+    /* Başlık */
+
+    document
+        .getElementById("extraTitleText")
+        .textContent =
+        names.join(", ");
+
+}
+
+
+/* =====================================================
+   SAYFA HAZIR
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        const iller = [
+    "Adıyaman",
+    "Afyonkarahisar",
+    "Ağrı",
+    "Aksaray",
+    "Amasya",
+    "Ardahan",
+    "Artvin",
+    "Aydın",
+    "Balıkesir",
+    "Bartın",
+    "Bayburt",
+    "Bilecik",
+    "Bingöl",
+    "Bitlis",
+    "Bolu",
+    "Burdur",
+    "Bursa",
+    "Çanakkale",
+    "Çankırı",
+    "Çorum",
+    "Denizli",
+    "Düzce",
+    "Edirne",
+    "Elazığ",
+    "Erzincan",
+    "Erzurum",
+    "Eskişehir",
+    "Giresun",
+    "Gümüşhane",
+    "Hakkari",
+    "Hatay",
+    "Iğdır",
+    "Isparta",
+    "Kahramanmaraş",
+    "Karabük",
+    "Karaman",
+    "Kars",
+    "Kastamonu",
+    "Kayseri",
+    "Kilis",
+    "Kırıkkale",
+    "Kırklareli",
+    "Kırşehir",
+    "Kocaeli",
+    "Konya",
+    "Kütahya",
+    "Manisa",
+    "Mardin",
+    "Mersin",
+    "Muğla",
+    "Muş",
+    "Nevşehir",
+    "Niğde",
+    "Ordu",
+    "Osmaniye",
+    "Rize",
+    "Sakarya",
+    "Samsun",
+    "Siirt",
+    "Sinop",
+    "Sivas",
+    "Şırnak",
+    "Tekirdağ",
+    "Tokat",
+    "Trabzon",
+    "Tunceli",
+    "Uşak",
+    "Van",
+    "Yalova",
+    "Yozgat",
+    "Zonguldak"
+];
+
+const fromCity = document.getElementById("fromCity");
+const toCity = document.getElementById("toCity");
+
+iller.forEach(function(il) {
+
+    const option1 = document.createElement("option");
+    option1.value = il;
+    option1.textContent = il;
+
+    const option2 = document.createElement("option");
+    option2.value = il;
+    option2.textContent = il;
+
+    fromCity.appendChild(option1);
+    toCity.appendChild(option2);
+
+});
+
+        /* ===============================
+           TARİH
+        =============================== */
+
+        const date =
+            document.getElementById("moveDate");
+
+        date.min =
+            new Date()
+                .toISOString()
+                .split("T")[0];
+
+
+        /* ===============================
+           ALINAN EV KATLARI
+        =============================== */
+
+        const fromButtons =
+            document.querySelectorAll(
+                "#fromFloorOptions .floor-btn"
+            );
+
+
+        fromButtons.forEach(function(button) {
+
+            button.addEventListener(
+                "click",
+                function() {
+
+
+                    /* Önce sadece bu grubu temizle */
+
+                    fromButtons.forEach(
+                        function(btn) {
+
+                            btn.classList.remove(
+                                "selected"
+                            );
+
+                        }
+                    );
+
+
+                    /* Seçileni mavi yap */
+
+                    this.classList.add(
+                        "selected"
+                    );
+
+
+                    /* Değeri kaydet */
+
+                    document
+                        .getElementById("fromFloor")
+                        .value =
+                        this.dataset.floor;
+
+
+                    /* Yazıyı güncelle */
+
+                    katYazisiniGuncelle();
+
+                }
+            );
+
+        });
+
+
+        /* ===============================
+           TAŞINAN EV KATLARI
+        =============================== */
+
+        const toButtons =
+            document.querySelectorAll(
+                "#toFloorOptions .floor-btn"
+            );
+
+
+        toButtons.forEach(function(button) {
+
+            button.addEventListener(
+                "click",
+                function() {
+
+
+                    /* Sadece bu grubu temizle */
+
+                    toButtons.forEach(
+                        function(btn) {
+
+                            btn.classList.remove(
+                                "selected"
+                            );
+
+                        }
+                    );
+
+
+                    /* Seçileni mavi yap */
+
+                    this.classList.add(
+                        "selected"
+                    );
+
+
+                    /* Değeri kaydet */
+
+                    document
+                        .getElementById("toFloor")
+                        .value =
+                        this.dataset.floor;
+
+
+                    /* Yazıyı güncelle */
+
+                    katYazisiniGuncelle();
+
+                }
+            );
+
+        });
+
+
+        /* ===============================
+           EK HİZMET CHECKBOX'LARI
+        =============================== */
+
+        const extraBoxes =
+            document.querySelectorAll(
+                "#extraOptions input[type='checkbox']"
+            );
+
+
+        extraBoxes.forEach(function(box) {
+
+            box.addEventListener(
+                "change",
+                function() {
+
+                    ekHizmetGuncelle();
+
+                }
+            );
+
+        });
+
+
+        /* ===============================
+           FİYAT HESAPLAMA
+        =============================== */
+
+        const form =
+            document.getElementById("quoteForm");
+
+
+        form.addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+
+                /* -------------------------
+                   BİLGİLER
+                ------------------------- */
+
+                const from =
+                    document.getElementById(
+                        "fromCity"
+                    ).value;
+
+
+                const to =
+                    document.getElementById(
+                        "toCity"
+                    ).value;
+
+
+                const house =
+                    parseFloat(
+                        document.getElementById(
+                            "houseType"
+                        ).value
+                    );
+
+
+                const fromFloor =
+                    Number(
+                        document.getElementById(
+                            "fromFloor"
+                        ).value
+                    );
+
+
+                const toFloor =
+                    Number(
+                        document.getElementById(
+                            "toFloor"
+                        ).value
+                    );
+
+
+                const elevator =
+                    parseFloat(
+                        document.getElementById(
+                            "elevator"
+                        ).value
+                    ) || 1;
+
+
+                const extra =
+                    parseFloat(
+                        document.getElementById(
+                            "extra"
+                        ).value
+                    ) || 0;
+
+
+                /* -------------------------
+                   KONTROL
+                ------------------------- */
+
+                if (
+                    !from ||
+                    !to ||
+                    isNaN(house)
+                ) {
+
+                    alert(
+                        "Lütfen tüm bilgileri doldurun."
+                    );
+
+                    return;
+
+                }
+
+
+                if (
+                    !fromFloor ||
+                    !toFloor
+                ) {
+
+                    alert(
+                        "Lütfen alınan ve taşınan evin katını seçiniz."
+                    );
+
+                    katMenuAc();
+
+                    return;
+
+                }
+
+
+                /* -------------------------
+                   BAŞLANGIÇ
+                ------------------------- */
+
+                let price = 10000;
+
+
+                /* Ev */
+
+                price +=
+                    house * 6000;
+
+
+                /* Kat */
+
+                price +=
+                    (
+                        fromFloor +
+                        toFloor
+                    ) * 4500;
+
+
+                /* Asansör */
+
+                price *= elevator;
+
+
+                /* -------------------------
+                   MESAFE
+                ------------------------- */
+
+                const ilKoordinatlari = {
+    "Adana": [37.0000, 35.3213],
+    "Adıyaman": [37.7648, 38.2786],
+    "Afyonkarahisar": [38.7569, 30.5387],
+    "Ağrı": [39.7191, 43.0503],
+    "Aksaray": [38.3687, 34.0370],
+    "Amasya": [40.6539, 35.8330],
+    "Ankara": [39.9334, 32.8597],
+    "Antalya": [36.8969, 30.7133],
+    "Ardahan": [41.1105, 42.7022],
+    "Artvin": [41.1828, 41.8183],
+    "Aydın": [37.8560, 27.8416],
+    "Balıkesir": [39.6484, 27.8826],
+    "Bartın": [41.6344, 32.3375],
+    "Batman": [37.8812, 41.1351],
+    "Bayburt": [40.2552, 40.2249],
+    "Bilecik": [40.0567, 30.0665],
+    "Bingöl": [38.8854, 40.4986],
+    "Bitlis": [38.4006, 42.1095],
+    "Bolu": [40.7350, 31.6061],
+    "Burdur": [37.7203, 30.2908],
+    "Bursa": [40.1950, 29.0600],
+    "Çanakkale": [40.1553, 26.4142],
+    "Çankırı": [40.6013, 33.6134],
+    "Çorum": [40.5506, 34.9556],
+    "Denizli": [37.7765, 29.0864],
+    "Diyarbakır": [37.9144, 40.2306],
+    "Düzce": [40.8438, 31.1565],
+    "Edirne": [41.6771, 26.5557],
+    "Elazığ": [38.6810, 39.2264],
+    "Erzincan": [39.7500, 39.5000],
+    "Erzurum": [39.9043, 41.2679],
+    "Eskişehir": [39.7767, 30.5206],
+    "Gaziantep": [37.0662, 37.3833],
+    "Giresun": [40.9128, 38.3895],
+    "Gümüşhane": [40.4386, 39.5086],
+    "Hakkari": [37.5833, 43.7333],
+    "Hatay": [36.2025, 36.1606],
+    "Iğdır": [39.9237, 44.0450],
+    "Isparta": [37.7648, 30.5566],
+    "İstanbul": [41.0082, 28.9784],
+    "İzmir": [38.4237, 27.1428],
+    "Kahramanmaraş": [37.5753, 36.9378],
+    "Karabük": [41.2061, 32.6204],
+    "Karaman": [37.1811, 33.2150],
+    "Kars": [40.6013, 43.0975],
+    "Kastamonu": [41.3887, 33.7827],
+    "Kayseri": [38.7225, 35.4875],
+    "Kilis": [36.7184, 37.1212],
+    "Kırıkkale": [39.8468, 33.5153],
+    "Kırklareli": [41.7355, 27.2253],
+    "Kırşehir": [39.1458, 34.1639],
+    "Kocaeli": [40.8533, 29.8815],
+    "Konya": [37.8746, 32.4932],
+    "Kütahya": [39.4167, 29.9833],
+    "Malatya": [38.3552, 38.3095],
+    "Manisa": [38.6191, 27.4289],
+    "Mardin": [37.3212, 40.7245],
+    "Mersin": [36.8121, 34.6415],
+    "Muğla": [37.2153, 28.3636],
+    "Muş": [38.9462, 41.7539],
+    "Nevşehir": [38.6244, 34.7239],
+    "Niğde": [37.9698, 34.6766],
+    "Ordu": [40.9839, 37.8764],
+    "Osmaniye": [37.0746, 36.2478],
+    "Rize": [41.0201, 40.5234],
+    "Sakarya": [40.7569, 30.3781],
+    "Samsun": [41.2867, 36.3300],
+    "Siirt": [37.9333, 41.9500],
+    "Sinop": [42.0231, 35.1531],
+    "Sivas": [39.7477, 37.0179],
+    "Şanlıurfa": [37.1674, 38.7955],
+    "Şırnak": [37.4187, 42.4918],
+    "Tekirdağ": [40.9781, 27.5110],
+    "Tokat": [40.3167, 36.5500],
+    "Trabzon": [41.0015, 39.7178],
+    "Tunceli": [39.1079, 39.5401],
+    "Uşak": [38.6823, 29.4082],
+    "Van": [38.5012, 43.3730],
+    "Yalova": [40.6550, 29.2769],
+    "Yozgat": [39.8181, 34.8147],
+    "Zonguldak": [41.4564, 31.7987]
+};
+
+
+// İki il arasındaki yaklaşık karayolu mesafesi
+function mesafeHesapla(il1, il2) {
+
+    if (il1 === il2) {
+        return 1;
+    }
+
+    const koordinat1 = ilKoordinatlari[il1];
+    const koordinat2 = ilKoordinatlari[il2];
+
+    if (!koordinat1 || !koordinat2) {
+        return 1;
+    }
+
+    const lat1 = koordinat1[0] * Math.PI / 180;
+    const lon1 = koordinat1[1] * Math.PI / 180;
+
+    const lat2 = koordinat2[0] * Math.PI / 180;
+    const lon2 = koordinat2[1] * Math.PI / 180;
+
+    const dLat = lat2 - lat1;
+    const dLon = lon2 - lon1;
+
+    const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1) *
+        Math.cos(lat2) *
+        Math.sin(dLon / 2) ** 2;
+
+    const c =
+        2 * Math.atan2(
+            Math.sqrt(a),
+            Math.sqrt(1 - a)
+        );
+
+    // Dünya yarıçapı
+    const kusursuzMesafe = 6371 * c;
+
+    // Karayolu mesafesine yaklaşmak için yaklaşık %25 ekleme
+    const karayoluMesafesi = kusursuzMesafe * 1.25;
+
+    return Math.round(karayoluMesafesi);
+}
+const distance = mesafeHesapla(from, to);
+
+price += distance * 10;
+
+                /* Ek hizmet */
+
+                price += extra;
+
+
+                /* 500 TL'ye yuvarla */
+
+                price =
+                    Math.round(
+                        price / 300
+                    ) * 300;
+
+
+                /* -------------------------
+                   SONUCU GÖSTER
+                ------------------------- */
+
+                document
+                    .getElementById("price")
+                    .textContent =
+                    price.toLocaleString(
+                        "tr-TR"
+                    ) + " TL";
+
+
+                document
+                    .getElementById(
+                        "quoteResult"
+                    )
+                    .style.display = "block";
+
+
+                document
+                    .getElementById(
+                        "quoteResult"
+                    )
+                    .scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+
+            }
+        );
+
+
+        /* ===============================
+           WHATSAPP
+        =============================== */
+
+        document
+            .getElementById("whatsappQuote")
+            .addEventListener(
+                "click",
+                function(event) {
+
+                    event.preventDefault();
+
+
+                    const result =
+                        document.getElementById(
+                            "quoteResult"
+                        );
+
+
+                    if (
+                        result.style.display ===
+                        "none" ||
+                        result.style.display === ""
+                    ) {
+
+                        alert(
+                            "Önce tahmini fiyatı hesaplayın."
+                        );
+
+                        return;
+
+                    }
+
+
+                    const from =
+                        document.getElementById(
+                            "fromCity"
+                        ).value;
+
+
+                    const to =
+                        document.getElementById(
+                            "toCity"
+                        ).value;
+
+
+                    const houseSelect =
+                        document.getElementById(
+                            "houseType"
+                        );
+
+
+                    const house =
+                        houseSelect.options[
+                            houseSelect.selectedIndex
+                        ].text;
+
+
+                    const moveDate =
+                        document.getElementById(
+                            "moveDate"
+                        ).value;
+
+
+                    const fromFloor =
+                        document.getElementById(
+                            "fromFloor"
+                        ).value;
+
+
+                    const toFloor =
+                        document.getElementById(
+                            "toFloor"
+                        ).value;
+
+
+                    const elevatorSelect =
+                        document.getElementById(
+                            "elevator"
+                        );
+
+
+                    const elevator =
+                        elevatorSelect.options[
+                            elevatorSelect.selectedIndex
+                        ].text;
+
+
+                    /* Ek hizmetler */
+
+                    const selectedExtras =
+                        document.querySelectorAll(
+                            "#extraOptions input[type='checkbox']:checked"
+                        );
+
+
+                    let extras = [];
+
+
+                    selectedExtras.forEach(
+                        function(box) {
+
+                            extras.push(
+                                box
+                                .nextElementSibling
+                                .textContent
+                                .trim()
+                            );
+
+                        }
+                    );
+
+
+                    const price =
+                        document.getElementById(
+                            "price"
+                        ).textContent;
+
+
+                    /* -------------------------
+                       WHATSAPP MESAJI
+                    ------------------------- */
+
+                    const message =
+
+`🚚 TEKİN NAKLİYAT - TEKLİF TALEBİ
+
+📍 Alınacak İl: ${from}
+
+📍 Taşınacak İl: ${to}
+
+🏠 Ev Tipi: ${house}
+
+🏢 Alınan Ev: ${fromFloor}. Kat
+
+🏢 Taşınan Ev: ${toFloor}. Kat
+
+🛗 Asansörlü Taşıma: ${elevator}
+
+📦 Ek Hizmet: ${extras.join(", ")}
+
+📅 Taşınma Tarihi: ${moveDate}
+
+💰 Tahmini Fiyat: ${price}
+
+Müşteri bu teklif üzerinden bilgi almak istiyor.`;
+
+
+                    const url =
+                        "https://wa.me/905424721406?text=" +
+                        encodeURIComponent(
+                            message
+                        );
+
+
+                    window.open(
+                        url,
+                        "_blank"
+                    );
+
+                }
+            );
+
+
+        /* ===============================
+           NAVBAR
+        =============================== */
+
+        document
+            .querySelectorAll(
+                ".nav-links a"
+            )
+            .forEach(function(link) {
+
+                link.addEventListener(
+                    "click",
+                    function() {
+
+                        document
+                            .getElementById(
+                                "navLinks"
+                            )
+                            .classList.remove(
+                                "active"
+                            );
+
+                    }
+                );
+
+            });
+
+});
+
+</script>
+
+</body>
+</html>
